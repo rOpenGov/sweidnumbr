@@ -117,6 +117,13 @@ as.pin.character <- function(pin){
   # format 8: "YYMMDDNNNC"
   formats[8] <- "^([0-5][0-9]|6[0-6])(0[1-9]|1[0-2])([06][1-9]|[1278][0-9]|[39][0-1])[0-9]{3}[ATX ]$"
   
+  # Trim leading/trailing blanks while keeping a single trailing space
+  # used as a missing control digit in pre-1967 pins (formats 5-8).
+  pin_left <- trimws(pin, which = "left")
+  pin <- trimws(pin)
+  space_ctrl <- grepl(paste(formats[5:8], collapse = "|"), pin_left)
+  pin[space_ctrl] <- pin_left[space_ctrl]
+  
   # Convert
   newpin <- rep(as.character(NA), length(pin))
   

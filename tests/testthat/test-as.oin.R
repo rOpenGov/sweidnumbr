@@ -42,3 +42,10 @@ test_that("as.oin classes", {
   expect_silent(as.oin(to_check))
 })
 
+test_that("leading and trailing whitespace is trimmed", {
+  spaced_oins <- c(" 556000-4615", "556000-4615 ", " 556000-4615 ", "\t5560004615\n")
+  expect_equal(as.character(as.oin(spaced_oins)), rep("556000-4615", length(spaced_oins)))
+  expect_equal(as.character(as.oin(factor(" 556000-4615 "))), "556000-4615")
+  expect_warning(as.oin(" 556000 -4615 "), "Erroneous oin")
+})
+

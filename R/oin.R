@@ -29,6 +29,8 @@ as.oin <- function(oin){
 
 #' @export
 as.oin.character <- function(oin){
+  oin <- trimws(oin)
+
   formats <- character(2)
   # format 1: "NNNNNN-NNNC"
   formats[1] <- "^[0-9]{2}[2-9]{1}[0-9]{3}-[0-9]{4}$"

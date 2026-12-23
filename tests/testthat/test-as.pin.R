@@ -107,3 +107,11 @@ test_that("Expect message only when YYMMDDNNNC format is used", {
   num_to_check <- c("202100-6255","121212-1212","19121212-1212","121212+1212", 121212121212, NA, Inf, TRUE, F, "foo", 123, 456L)
   expect_silent(suppressWarnings(as.pin(num_to_check)))
 })
+
+test_that("leading and trailing whitespace is trimmed", {
+  spaced_pins <- c(" 196408233234", "196408233234 ", " 19640823-3234 ", "\t640823-3234\n", " 6408233234 ")
+  expect_equal(as.character(suppressMessages(as.pin(spaced_pins))), rep("196408233234", length(spaced_pins)))
+  expect_equal(as.character(suppressMessages(as.pin(factor(" 196408233234 ")))), "196408233234")
+  expect_equal(as.character(suppressMessages(as.pin(" 19280118123 "))), "19280118123 ")
+  expect_warning(as.pin(" 19640823 3234 "), "Erroneous pin")
+})
