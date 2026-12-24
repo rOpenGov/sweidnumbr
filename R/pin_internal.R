@@ -21,7 +21,7 @@ pin_convert <- function(pin, format){
          "2" = gsub("-", "", pin),
          "3" = paste0(ifelse(substr(pin,start=7,7) == "-",
                              as.character(pin_century(pin)),
-                             as.character(pin_century(pin)-1)), 
+                             as.character(pin_century_plus(pin))), 
                       substr(pin, 1, 6),
                       substr(pin, 8, 11)),
          "4" = paste0(as.character(pin_century(pin)), pin))
@@ -46,6 +46,19 @@ pin_century <- function(pin_short){
   ifelse(pin_date > Sys.Date(), 
          as.numeric(substr(Sys.Date(),1,2))-1,
          as.numeric(substr(Sys.Date(),1,2)))
+}
+
+# Century of birth for a pin written with a plus sign (YYMMDD+NNNC).
+# The hyphen is replaced by a plus sign in the year the person turns 100
+# (SKV 704), so the person was born in the latest year ending in YY that is
+# at least 100 years before the current year. Comparing the full birth date
+# with today's date instead would place people who turn 100 later this year
+# in the wrong century.
+pin_century_plus <- function(pin_short, today = Sys.Date()){
+  latest_year <- as.numeric(format(today, "%Y")) - 100
+  yy <- as.numeric(substr(pin_short, 1, 2))
+  birth_year <- latest_year - (latest_year - yy) %% 100
+  birth_year %/% 100
 }
 
 #' @title

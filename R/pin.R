@@ -337,6 +337,8 @@ pin_age <- function(pin, date=Sys.Date(), timespan = "years", verbose = TRUE) {
   all_pins <- pin
   if (length(date) > 1){
     valid_diff <- !is.na(all_pins) & !is.na(date)
+    # keep each date with its pin when invalid pins are removed
+    date <- date[valid_diff]
   }else{
     valid_diff <- !is.na(all_pins)
   }

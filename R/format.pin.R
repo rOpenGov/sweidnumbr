@@ -33,8 +33,18 @@
 #' # Extract only the year
 #' format_pin(x, "%Y")
 format_pin <- function(x, format. = "%Y%m%d%N", ...) {
+  if (!is.pin(x)) x <- as.pin(x)
   if (format. == "%P") format. <- "(%C) %y-%m-%d - %N"
+  res <- rep(as.character(NA), length(x))
+  ok <- !is.na(x)
+  if (!any(ok)) return(res)
+  x <- x[ok]
   gsub_v <- Vectorize(gsub, "replacement")
   f <- gsub_v("%N", substr(x, 9, 12), format.)
-  mapply(format, pin_date(x), f)
+  # Coordination numbers add 60 to the day of birth, while pin_date() returns
+  # the actual birth date. Take the day from the pin itself so that the
+  # formatted number is the same number.
+  f <- mapply(gsub, "%d", substr(x, 7, 8), f, USE.NAMES = FALSE)
+  res[ok] <- mapply(format, pin_date(x), f)
+  res
 }

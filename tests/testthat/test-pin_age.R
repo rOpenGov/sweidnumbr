@@ -41,3 +41,12 @@ test_that("multiple dates", {
   expect_error(pin_age(pin_test, c("2010-10-10", "2000-01-01"), "Multiple dates used."))
   expect_error(pin_age(pin_test, c("2010-10-10", "2000-01-01", "2002-12-31", "2010-05-06", "2012-01-01")))
 })
+
+test_that("dates stay aligned with pins when some pins are NA", {
+  pins <- c(NA, "196408233234", "198112189876")
+  dates <- c("2000-01-01", "2000-01-01", "2010-01-01")
+  expect_equal(suppressMessages(pin_age(pins, date = dates)), c(NA, 35L, 28L))
+  pins <- c("196408233234", NA, "198112189876")
+  dates <- c("2000-01-01", "1990-01-01", "2010-01-01")
+  expect_equal(suppressMessages(pin_age(pins, date = dates)), c(35L, NA, 28L))
+})
