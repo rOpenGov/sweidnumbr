@@ -117,8 +117,11 @@ as.pin.character <- function(pin){
   # format 8: "YYMMDDNNNC"
   formats[8] <- "^([0-5][0-9]|6[0-6])(0[1-9]|1[0-2])([06][1-9]|[1278][0-9]|[39][0-1])[0-9]{3}[ATX ]$"
   
-  # Trim leading/trailing blanks while keeping a single trailing space
-  # used as a missing control digit in pre-1967 pins (formats 5-8).
+  # Remove spaces around the pin, because " 196408233234 " matches no format.
+  # Formats 5 to 8 accept a space as the last character. It stands for the
+  # missing control digit of people deceased 1947 - 1967, as in "19280118123 ".
+  # Trimming that space would leave a pin that matches no format, so a pin that
+  # matches one of these formats keeps it.
   pin_left <- trimws(pin, which = "left")
   pin <- trimws(pin)
   space_ctrl <- grepl(paste(formats[5:8], collapse = "|"), pin_left)
