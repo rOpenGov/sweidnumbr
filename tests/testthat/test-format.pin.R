@@ -15,3 +15,12 @@ suppressMessages({
   })
   
 })
+test_that("format_pin keeps coordination numbers, NA and unparsed input", {
+  co <- suppressMessages(as.pin(c("196408233234", "196408833223")))
+  expect_equal(format_pin(co), c("196408233234", "196408833223"))
+  expect_equal(format_pin(co, "%y%m%d-%N"), c("640823-3234", "640883-3223"))
+  expect_equal(format_pin(co[2], "%P"), "(19) 64-08-83 - 3223")
+  expect_equal(format_pin(as.pin(c("196408233234", NA))), c("196408233234", NA))
+  expect_equal(format_pin(c("640823-3234", "19640823-3234")),
+               c("196408233234", "196408233234"))
+})
